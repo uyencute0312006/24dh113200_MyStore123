@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Uyên Store 💖</title>
+
+    <!-- Gọi file CSS -->
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fffafa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background-color: #ff6699 !important;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: white !important;
+            font-size: 20px;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-size: 16px;
+            margin: 0 5px;
+        }
+
+            .nav-link:hover {
+                text-decoration: underline;
+            }
+
+        footer {
+            background-color: #ff6699;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 30px;
+        }
+
+        hr {
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 🟣 Thanh điều hướng (menu trên cùng) -->
+    <nav class="navbar navbar-expand-sm navbar-dark">
+        <div class="container">
+            @Html.ActionLink("💖 Uyên Store 💖", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li>@Html.ActionLink("Trang chủ", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Giới thiệu", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Liên hệ", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li><a class="nav-link" href="/Admin/Home/Index">Quản trị (Admin)</a></li>
+                    <li><a class="nav-link" href="/Customer/Home/Index">Khách hàng</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🟣 Phần nội dung chính -->
+    <div class="container body-content" style="min-height: 75vh; padding-top: 30px;">
+        @RenderBody() <!-- chỗ để hiển thị View tương ứng -->
+        <hr />
+    </div>
+
+    <!-- 🟣 Footer -->
+    <footer>
+        <p>&copy; @DateTime.Now.Year - Uyên Store 💖</p>
+    </footer>
+
+    <!-- 🟣 Gọi các file JS -->
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
